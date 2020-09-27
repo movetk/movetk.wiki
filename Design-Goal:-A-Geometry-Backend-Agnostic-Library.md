@@ -8,14 +8,14 @@ This design goal allows  a user to choose/add their own geometry backend e.g **C
 
 ![Type Definition Flow.jpg](wiki-attachment:Type%20Definition%20Flow.jpg)
 
-The following steps explain how to use **tulib geometry**
+The following steps explain how to use **MoveTK geometry**
 ### Step 1: Define the Number Type
-```
+```cpp
 typedef long double NT;
 ```
 Some Geometry backends like CGAL provide additional number types, for example
 
-```
+```cpp
 typedef CGAL::Gmpq NT;
 ```
 
@@ -23,22 +23,22 @@ typedef CGAL::Gmpq NT;
 
 ### Step 2: Define the Dimension 
 
-```
+```cpp
 const static int dimension = 2;
 ```
 
 ### Step 3: Parameterize the Geometry Backend
-Each Geometry backend in *tulib* has its own traits class that resides in the *tulib_support* namespace. 
+Each Geometry backend in *MoveTK* has its own traits class that resides in the *movetk_support* namespace. 
 
 #### CGAL
-```
+```cpp
 template<class NumberType, size_t dimensions,
             typename = requires_valid_CGAL_NT<NumberType> >
     struct CGALTraits{
 };
 ```
 #### Boost.Geometry
-```
+```cpp
 template<class NumberType, size_t dimensions>
     struct BoostGeometryTraits{
 };
@@ -46,65 +46,65 @@ template<class NumberType, size_t dimensions>
 Since, the geometry backend traits class expects a *number type* and *dimension* as its parameters, we parameterize the corresponding geometry backend traits as follows 
 
 #### CGAL
-```
-typedef tulib_support::CGALTraits<NT, dimensions> CGAL_GeometryBackend;
+```cpp
+typedef movetk_support::CGALTraits<NT, dimensions> CGAL_GeometryBackend;
 ```
 #### Boost.Geometry
-```
-typedef tulib_support::BoostGeometryTraits<long double,dimensions> Boost_Geometry_Backend;
+```cpp
+typedef movetk_support::BoostGeometryTraits<long double,dimensions> Boost_Geometry_Backend;
 ```
 
-### Step 4: Parameterize **tulib** Geometry Traits
-The *TulibGeometryKernel* traits class that resides in the *tulib_core* namespace, maps geometry types from a chosen geometry backend (*CGAL*, *Boost* etc..) to a *tulib* geometry_type. 
+### Step 4: Parameterize **movetk** Geometry Traits
+The *MovetkGeometryKernel* traits class that resides in the *movetk_core* namespace, maps geometry types from a chosen geometry backend (*CGAL*, *Boost* etc..) to a *movetk* geometry_type. 
 
-```
+```cpp
  template<class WrapperGeometryKernel>
-    struct TulibGeometryKernel {
+    struct MovetkGeometryKernel {
 };
 ```
 
-Therefore, it expects a **wrapper** to the geometry backend. The *wrappers* are part of *tulib* and reside in the *tulib_support* namespace. They have the following structure:
+Therefore, it expects a **wrapper** to the geometry backend. The *wrappers* are part of *MoveTK* and reside in the *movetk_support* namespace. They have the following structure:
 
 #### CGAL
-```
+```cpp
  template<class CGAL_Kernel>
     struct Wrapper_CGAL_Kernel {
 };
 ``` 
 #### Boost.Geometry
-```
+```cpp
 template<class Boost_Kernel>
     struct Wrapper_Boost_Kernel {
 };
 ```
 These wrappers get parameterized, in *Step 3*, since they are part of the geometry backend traits class.
 
-Therefor we parameterize *TulibGeometryKernel* as follows:
+Therefor we parameterize *MovetkGeometryKernel* as follows:
 
 #### CGAL
-```
-typedef tulib_core::TulibGeometryKernel<typename CGAL_GeometryBackend::Wrapper_CGAL_Geometry> TulibGeometryKernel;
+```cpp
+typedef movetk_core::MovetkGeometryKernel<typename CGAL_GeometryBackend::Wrapper_CGAL_Geometry> MovetkGeometryKernel;
 ```
 
 #### Boost.Geometry  
-```
-typedef tulib_core::TulibGeometryKernel<typename Boost_Geometry_Backend::Wrapper_Boost_Geometry> TulibGeometryKernel;
+```cpp
+typedef movetk_core::MovetkGeometryKernel<typename Boost_Geometry_Backend::Wrapper_Boost_Geometry> MovetkGeometryKernel;
 ```
 #### GeometryBackendTraits.h
-```
+```cpp
 //
 // Created by Mitra, Aniket on 29/01/2019.
 //
-#ifndef TULIB_TULIBGEOMETRY_BOOSTBACKEND_H
-#define TULIB_TULIBGEOMETRY_BOOSTBACKEND_H
+#ifndef MOVETK_MOVETKGEOMETRY_BOOSTBACKEND_H
+#define MOVETK_MOVETKGEOMETRY_BOOSTBACKEND_H
 
-#include "tulib/logging.h"
+#include "movetk/logging.h"
 #if CGAL_BACKEND_ENABLED
-#include "tulib/geom/CGALTraits.h"
+#include "movetk/geom/CGALTraits.h"
 #else
-#include "tulib/geom/BoostGeometryTraits.h"
+#include "movetk/geom/BoostGeometryTraits.h"
 #endif
-#include "tulib/geom/Interface.h"
+#include "movetk/geom/Interface.h"
 
 
 
@@ -132,10 +132,10 @@ struct GeometryKernel {
 
             //==============================
             // Define the Geometry Backend
-            typedef tulib_support::CGALTraits<NT, dimensions> CGAL_GeometryBackend;
-            //Using the Geometry Backend define the Tulib Geometry Kernel
-            typedef tulib_core::TulibGeometryKernel<
-                    typename CGAL_GeometryBackend::Wrapper_CGAL_Geometry> TulibGeometryKernel;
+            typedef movetk_support::CGALTraits<NT, dimensions> CGAL_GeometryBackend;
+            //Using the Geometry Backend define the Movetk Geometry Kernel
+            typedef movetk_core::MovetkGeometryKernel<
+                    typename CGAL_GeometryBackend::Wrapper_CGAL_Geometry> MovetkGeometryKernel;
     #else
         //==============================
         // Define the Number Type
@@ -154,77 +154,77 @@ struct GeometryKernel {
 
         //==============================
         // Define the Geometry Backend
-        typedef tulib_support::BoostGeometryTraits<long double,dimensions> Boost_Geometry_Backend;
-        //Using the Geometry Backend define the Tulib Geometry Kernel
-        typedef tulib_core::TulibGeometryKernel<typename Boost_Geometry_Backend::Wrapper_Boost_Geometry> TulibGeometryKernel;
+        typedef movetk_support::BoostGeometryTraits<long double,dimensions> Boost_Geometry_Backend;
+        //Using the Geometry Backend define the Movetk Geometry Kernel
+        typedef movetk_core::MovetkGeometryKernel<typename Boost_Geometry_Backend::Wrapper_Boost_Geometry> MovetkGeometryKernel;
         //==============================
     #endif
 };
 
-#endif //TULIB_TULIBGEOMETRY_BOOSTBACKEND_H
+#endif //MOVETK_MOVETKGEOMETRY_BOOSTBACKEND_H
 
 ``` 
-### Step 5: Instantiate the functor from the **tulib** Geometry Interface   
-Once the *tulib* geometry kernel has been parameterized and we have the *tulib* geometry types, we can use these types for construction of geometric objects
+### Step 5: Instantiate the functor from the **movetk** Geometry Interface   
+Once the *movetk* geometry kernel has been parameterized and we have the *movetk* geometry types, we can use these types for construction of geometric objects
 
-*tulib* provides a set of geometric constructions (**limited to what is required by trajectory algorithms**) through the **geometry interface**
+*movetk* provides a set of geometric constructions (**limited to what is required by trajectory algorithms**) through the **geometry interface**
 
-The *geometry interface* is a collection of the following functors that reside in the *tulib_core* namespace
+The *geometry interface* is a collection of the following functors that reside in the *movetk_core* namespace
 
-#### Interface to Create a tulib Point
-```
+#### Interface to Create a MoveTK Point
+```cpp
  template<class GeometryTraits>
     struct MakePoint {
 };
 ```
-#### Interface to Create a tulib Line 
-```
+#### Interface to Create a MoveTK Line 
+```cpp
   template<class GeometryTraits>
     struct MakeLine {
 };
 ```
 
-#### Interface to Create a tulib Segment
-```
+#### Interface to Create a MoveTK Segment
+```cpp
  template<class GeometryTraits>
     struct MakeSegment{
 };
 ```
 
-#### Interface to Compute Length of a tulib Segment
-```
+#### Interface to Compute Length of a MoveTK Segment
+```cpp
  template<class GeometryTraits>
     struct ComputeLength {
 };
 ```
 
-#### Interface to Create a tulib Polygon
-```
+#### Interface to Create a MoveTK Polygon
+```cpp
  template<class GeometryTraits>
     struct MakePolygon {
 };
 ```
 
-#### Interface to Create a tulib Minimum Enclosing Ball 
-```
+#### Interface to Create a MoveTK Minimum Enclosing Ball 
+```cpp
 template<class GeometryTraits>
     struct MakeMinSphere {
 };
 ```
 
-Each of these functors, expects a tulib geometry traits class similar to the one we have defines in **Step 4** 
+Each of these functors, expects a MoveTK geometry traits class similar to the one we have defines in **Step 4** 
 
 #### Construct a Point 
-```
-tulib_core::MakePoint<GeometryKernel::TulibGeometryKernel> make_point;
-GeometryKernel::TulibGeometryKernel::Tulib_Point pt = make_point({1,1});
+```cpp
+movetk_core::MakePoint<GeometryKernel::MovetkGeometryKernel> make_point;
+GeometryKernel::MOVETKGeometryKernel::MovetkPoint pt = make_point({1,1});
 std::cout<<"Point\n";
 std::cout << pt;
 ```
 
 
 #### Point Example
-```
+```cpp
 //
 // Created by Mitra, Aniket on 08/01/2019.
 //
@@ -246,14 +246,14 @@ int main(int argc, char **argv) {
     // every time a new point needs to be created
     // One can use any stl container that supports a random access
     // iterator
-    std::array<typename GeometryKernel::TulibGeometryKernel::NT, GeometryKernel::dimensions> p;
+    std::array<typename GeometryKernel::MOVETKGeometryKernel::NT, GeometryKernel::dimensions> p;
     p = {1, 1};
     //p = {1,1,1,1,1,1,1};
 
     //===================================
-    // Create a  Tulib point and print it
-    tulib_core::MakePoint<GeometryKernel::TulibGeometryKernel> make_point;
-    GeometryKernel::TulibGeometryKernel::Tulib_Point pt = make_point(std::cbegin(p),
+    // Create a  Movetk point and print it
+    movetk_core::MakePoint<GeometryKernel::MovetkGeometryKernel> make_point;
+    GeometryKernel::MovetkGeometryKernel::MovetkPoint pt = make_point(std::cbegin(p),
                                                      std::cend(p));
     std::cout<<"Point\n";
     std::cout << pt;
@@ -265,7 +265,7 @@ int main(int argc, char **argv) {
 ```
 
 #### Segment Example
-```
+```cpp
 //
 // Created by Mitra, Aniket on 30/01/2019.
 //
@@ -280,13 +280,13 @@ int main(int argc, char **argv){
     std::cerr<<"Using Boost Backend for Geometry\n";
 #endif
 
-    tulib_core::MakePoint<GeometryKernel::TulibGeometryKernel> make_point;
-    GeometryKernel::TulibGeometryKernel::Tulib_Point pt1 = make_point({1,1});
-    GeometryKernel::TulibGeometryKernel::Tulib_Point pt2 = make_point({2,2});
-    tulib_core::MakeSegment<GeometryKernel::TulibGeometryKernel> make_segment;
-    GeometryKernel::TulibGeometryKernel::Tulib_Segment seg =  make_segment(pt1,pt2);
+    movetk_core::MakePoint<GeometryKernel::MovetkGeometryKernel> make_point;
+    GeometryKernel::MovetkGeometryKernel::MovetkPoint pt1 = make_point({1,1});
+    GeometryKernel::MovetkGeometryKernel::MovetkPoint pt2 = make_point({2,2});
+    movetk_core::MakeSegment<GeometryKernel::MovetkGeometryKernel> make_segment;
+    GeometryKernel::MovetkGeometryKernel::MovetkSegment seg =  make_segment(pt1,pt2);
 
-    tulib_core::ComputeLength<GeometryKernel::TulibGeometryKernel> compute_length;
+    movetk_core::ComputeLength<GeometryKernel::MovetkGeometryKernel> compute_length;
     std::cout<<"Length of the Segment: "<<compute_length(seg)<<std::endl;
     return 0;
 }
@@ -294,7 +294,7 @@ int main(int argc, char **argv){
 ```
 
 #### Polygon Example
-```
+```cpp
 //
 // Created by Mitra, Aniket on 08/01/2019.
 //
@@ -312,11 +312,11 @@ int main(int argc, char **argv) {
     // Declare the data structure that will hold a set of points
     // One can use any stl container that supports a random access
     // iterator
-    std::vector<typename GeometryKernel::TulibGeometryKernel::Tulib_Point> points;
+    std::vector<typename GeometryKernel::MovetkGeometryKernel::MovetkPoint> points;
 
     //===================================
-    // Create a  Tulib polygon and print its vertices
-    tulib_core::MakePoint<GeometryKernel::TulibGeometryKernel> make_point;
+    // Create a  Movetk polygon and print its vertices
+    movetk_core::MakePoint<GeometryKernel::MovetkGeometryKernel> make_point;
 
     points.push_back(make_point({1,1}));
 
@@ -336,9 +336,9 @@ int main(int argc, char **argv) {
     std::cout << points.back();
     std::cout << std::endl;
 
-    tulib_core::MakePolygon<GeometryKernel::TulibGeometryKernel> make_polygon;
+    movetk_core::MakePolygon<GeometryKernel::MovetkGeometryKernel> make_polygon;
 
-    GeometryKernel::TulibGeometryKernel::Tulib_Polygon polygon = make_polygon(std::cbegin(points),
+    GeometryKernel::MovetkGeometryKernel::MovetkPolygon polygon = make_polygon(std::cbegin(points),
                                                               std::cend(points));
 
     std::cout<<"Polygon: "<<std::endl;
@@ -353,12 +353,12 @@ int main(int argc, char **argv) {
 
 
 #### MEB Example
-```
+```cpp
 //
 // Created by Mitra, Aniket on 08/01/2019.
 //
 #include "GeometryBackendTraits.h"
-#include "tulib/utils/Iterators.h"
+#include "movetk/utils/Iterators.h"
 
 int main(int argc, char **argv) {
 #if CGAL_BACKEND_ENABLED
@@ -373,11 +373,11 @@ int main(int argc, char **argv) {
     // Declare the data structure that will hold a set of points
     // One can use any stl container that supports a random access
     // iterator
-    std::vector<typename GeometryKernel::TulibGeometryKernel::Tulib_Point> points;
-    std::vector<typename GeometryKernel::TulibGeometryKernel::NT> CenterMinSphere;
+    std::vector<typename GeometryKernel::MovetkGeometryKernel::MovetkPoint> points;
+    std::vector<typename GeometryKernel::MovetkGeometryKernel::NT> CenterMinSphere;
     //===================================
-    // Create a  Tulib min sphere and print it's center and radius
-    tulib_core::MakePoint<GeometryKernel::TulibGeometryKernel> make_point;
+    // Create a  Movetk min sphere and print it's center and radius
+    movetk_core::MakePoint<GeometryKernel::MovetkGeometryKernel> make_point;
 
 
     points.push_back(make_point({1, 1}));
@@ -398,10 +398,10 @@ int main(int argc, char **argv) {
     std::cout << points.back();
     std::cout << std::endl;
 
-    tulib_core::MakeMinSphere<GeometryKernel::TulibGeometryKernel> min_sphere;
+    movetk_core::MakeMinSphere<GeometryKernel::MovetkGeometryKernel> min_sphere;
 
-    GeometryKernel::TulibGeometryKernel::NT radius = min_sphere( std::cbegin(points), std::cend(points),
-             tulib_core::tulib_back_insert_iterator(CenterMinSphere) );
+    GeometryKernel::MovetkGeometryKernel::NT radius = min_sphere( std::cbegin(points), std::cend(points),
+             movetk_core::movetk_back_insert_iterator(CenterMinSphere) );
 
     std::cout<<"Radius: "<<std::endl;
     std::cout<<radius<<std::endl;
@@ -419,15 +419,15 @@ int main(int argc, char **argv) {
 }
 
 ```
-**Please Note** the use of ```tulib_core::tulib_back_insert_iterator``` in the above example instead of ```std::back_insert_iterator```. This is because tulib checks the value type of an iterator at compile time. For example
+**Please Note** the use of ```movetk_core::movetk_back_insert_iterator``` in the above example instead of ```std::back_insert_iterator```. This is because movetk checks the value type of an iterator at compile time. For example
 
-```
+```cpp
 template<class PointIterator, class CenterIterator,
-                typename = tulib_core::requires_random_access_iterator<PointIterator>,
-                typename = tulib_core::requires_tulib_point<GeometryTraits,
+                typename = movetk_core::requires_random_access_iterator<PointIterator>,
+                typename = movetk_core::requires_movetk_point<GeometryTraits,
                         typename PointIterator::value_type>,
-                typename = tulib_core::requires_output_iterator<CenterIterator>,
-                typename = tulib_core::requires_NT<GeometryTraits,
+                typename = movetk_core::requires_output_iterator<CenterIterator>,
+                typename = movetk_core::requires_NT<GeometryTraits,
                         typename CenterIterator::value_type > >
         typename GeometryTraits::NT operator()(PointIterator first,
                                                 PointIterator beyond, CenterIterator iter) {
@@ -435,4 +435,4 @@ template<class PointIterator, class CenterIterator,
 ```
 However, ```std::back_insert_iterator```  does not have a `value_type`
 
-Therefore, *tulib* provides it's custom iterators in ```Iterators.h ``` that can be used in such cases
+Therefore, *movetk* provides it's custom iterators in ```Iterators.h ``` that can be used in such cases
