@@ -2,7 +2,7 @@
 ### A Geometry Backend Agnostic Library
 This design goal allows  a user to choose/add their own geometry backend e.g **CGAL** or **Boost.Geometry**
 
-![geometry_agnostic_design_small.jpg](wiki-attachment:geometry_agnostic_design_small.jpg)
+![movetk_algorithm_visualization](docs/images/geometry_agnostic_design_small.jpg)
 
 #### Type Definition Flow
 
