@@ -1,1 +1,1 @@
-Welcome to the movetk wiki!
+![](https://github.com/heremaps/movetk/blob/master/docs/images/stuggart_probe_2d_no_clouds.png)
