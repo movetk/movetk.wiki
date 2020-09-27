@@ -2,11 +2,11 @@
 ### A Geometry Backend Agnostic Library
 This design goal allows  a user to choose/add their own geometry backend e.g **CGAL** or **Boost.Geometry**
 
-![movetk_algorithm_visualization](docs/images/geometry_agnostic_design_small.jpg)
+![geometry agnostic backend](https://github.com/heremaps/movetk/blob/master/docs/images/geomety_agnostic_backend_main_design.png)
 
 #### Type Definition Flow
 
-![Type Definition Flow.jpg](wiki-attachment:Type%20Definition%20Flow.jpg)
+![type definition flow](https://github.com/heremaps/movetk/blob/master/docs/images/type_definition_flow.jpg)
 
 The following steps explain how to use **MoveTK geometry**
 ### Step 1: Define the Number Type
