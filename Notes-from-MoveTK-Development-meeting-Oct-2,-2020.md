@@ -12,12 +12,12 @@
 ## New Algorithms
 
 - The algorithm list on repo wiki is current.
-- Next to add: continuous Fréchet/ Hausdorff
+- Next to add: continuous [Fréchet](https://github.com/heremaps/movetk/issues/21) / Hausdorff
 - Looking for a library to support an algebraic representation of curves, however, currently using polyline approximation of curves
-- Weak/Strong Fréchet
+- [Weak/Strong Fréchet](https://github.com/heremaps/movetk/issues/20)
   - Looking for a parameter search algorithm, Aniket found one, contacted the author, but did not get a response.
 
-## Python Bindings
+## [Python Bindings](https://github.com/heremaps/movetk/issues/16)
 
 - Aniket presented details for supporting python bindings to movetk and highlight the reasoning around using pybind.
 - Demoed the buffer support for shared memory access
