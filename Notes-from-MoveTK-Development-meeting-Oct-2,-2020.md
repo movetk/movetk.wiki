@@ -14,8 +14,10 @@
 - The algorithm list on repo wiki is current.
 - Next to add: continuous [Fréchet](https://github.com/heremaps/movetk/issues/21) / Hausdorff
 - Looking for a library to support an algebraic representation of curves, however, currently using polyline approximation of curves
+as continuous  Fréchet Metric assumes piecewise linearity and continuous Hausdorff metric can be calculated with polygonal chain approximation
 - [Weak/Strong Fréchet](https://github.com/heremaps/movetk/issues/20)
-  - Looking for a parameter search algorithm, Aniket found one, contacted the author, but did not get a response.
+  - Continuous  Fréchet Metric requires a parametric search algorithm, found one [here](https://github.com/rwvo/parametric_search) , contacted the author, but did not get a response.
+- Current implementations of Fréchet will use binary search
 
 ## [Python Bindings](https://github.com/heremaps/movetk/issues/16)
 
