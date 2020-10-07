@@ -6,7 +6,7 @@ This design goal allows  a user to choose/add their own geometry backend e.g **C
 
 #### Type Definition Flow
 
-![type definition flow](https://github.com/heremaps/movetk/blob/master/docs/images/type_definition_flow.jpg)
+![type definition flow](https://github.com/heremaps/movetk/blob/master/docs/images/type_definition_flow.png)
 
 The following steps explain how to use **MoveTK geometry**
 ### Step 1: Define the Number Type
