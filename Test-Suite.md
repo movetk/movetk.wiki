@@ -25,6 +25,6 @@
 |||```movetk_algorithms::OutlierDetection<movetk_algorithms::smart_greedy_outlier_detector_tag,Test,```<br>```OutlierDetectionTraits>```|[smart_greedy_outlier_detector_1](https://github.com/heremaps/movetk/blob/master/tests/test_outlier_detection.cpp)|||```Threshold = 1.5 m/s```||
 ||||[smart_greedy_outlier_detector_2](https://github.com/heremaps/movetk/blob/master/tests/test_outlier_detection.cpp)|||```Threshold = 0 m/s```||
 |||```movetk_algorithms::OutlierDetection<movetk_algorithms::zheng_outlier_detector_tag,Test,```<br>```OutlierDetectionTraits>```|[zheng_greedy_outlier_detector_1](https://github.com/heremaps/movetk/blob/master/tests/test_outlier_detection.cpp)|||```SpeedThreshold = 1.5 m/s```<br>```MinSegSize=3```||
-||||[zheng_greedy_outlier_detector_1](https://github.com/heremaps/movetk/blob/master/tests/test_outlier_detection.cpp)|||```SpeedThreshold = 0 m/s```<br>```MinSegSize=3```||
+||||[zheng_greedy_outlier_detector_2](https://github.com/heremaps/movetk/blob/master/tests/test_outlier_detection.cpp)|||```SpeedThreshold = 0 m/s```<br>```MinSegSize=3```||
 |||```movetk_algorithms::OutlierDetection<movetk_algorithms::output_sensitive_outlier_detector_tag,Test,```<br>```OutlierDetectionTraits>```|[output_sensitive_outlier_detector_1](https://github.com/heremaps/movetk/blob/master/tests/test_outlier_detection.cpp)|||```SpeedThreshold = 1.5 m/s```||
 
